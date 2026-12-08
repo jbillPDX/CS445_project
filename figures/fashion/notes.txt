@@ -1,0 +1,30 @@
+Mean +/- std over seeds [1, 2, 3]
+
+Test accuracy (%), training time and model size
+method                size        test acc    fit s   weights     SVs  settings (seed 1)
+Neural network       5,000    84.62 +/- 0.14     29.3     79510       -  {"hidden": 100, "momentum": 0.25}
+Neural network      10,000    86.01 +/- 0.38     57.8     79510       -  {"hidden": 100, "momentum": 0.5}
+Neural network      20,000    87.10 +/- 0.29    118.3     79510       -  {"hidden": 100, "momentum": 0.5}
+Linear SVM (ours)    5,000    83.16 +/- 0.04     23.6         -    2363  {"C": 0.03, "kernel": "linear"}
+Linear SVM (ours)   10,000    84.47 +/- 0.09    101.1         -    4241  {"C": 0.03, "kernel": "linear"}
+Linear SVM (ours)   20,000    84.86 +/- 0.16    499.7         -    7722  {"C": 0.03, "kernel": "linear"}
+Polynomial SVM       5,000    83.77 +/- 0.14      7.5         -    2143  {"C": 10, "degree": 2, "kernel": "poly"}
+Polynomial SVM      10,000    85.27 +/- 0.20     38.9         -    3781  {"C": 10, "degree": 2, "kernel": "poly"}
+Polynomial SVM      20,000    86.56 +/- 0.14    194.1         -    6868  {"C": 10, "degree": 2, "kernel": "poly"}
+RBF SVM              5,000    85.65 +/- 0.22      9.9         -    2969  {"C": 10, "gamma_mult": 2.0, "kernel": "rbf"}
+RBF SVM             10,000    87.10 +/- 0.24     66.4         -    5119  {"C": 10, "gamma_mult": 2.0, "kernel": "rbf"}
+RBF SVM             20,000    88.30 +/- 0.17    219.2         -    8923  {"C": 10, "gamma_mult": 2.0, "kernel": "rbf"}
+
+Classes: 0 = T-shirt/top, 1 = Trouser, 2 = Pullover, 3 = Dress, 4 = Coat, 5 = Sandal, 6 = Shirt, 7 = Sneaker, 8 = Bag, 9 = Ankle boot
+
+Most confused pairs at 20,000 training examples (images per seed)
+  Neural network: T-shirt/top -> Shirt: 114.7; Shirt -> T-shirt/top: 111.7; Pullover -> Coat: 111.0; Coat -> Pullover: 93.7; Shirt -> Pullover: 92.7
+  Linear SVM (ours): Shirt -> T-shirt/top: 157.0; Pullover -> Coat: 131.0; Shirt -> Pullover: 122.3; Coat -> Pullover: 100.0; T-shirt/top -> Shirt: 92.3
+  Polynomial SVM: Shirt -> T-shirt/top: 154.0; Coat -> Pullover: 107.7; T-shirt/top -> Shirt: 95.3; Shirt -> Pullover: 94.0; Pullover -> Coat: 90.0
+  RBF SVM: Shirt -> T-shirt/top: 130.3; T-shirt/top -> Shirt: 102.3; Pullover -> Coat: 92.0; Coat -> Pullover: 90.7; Shirt -> Pullover: 90.3
+
+Support vectors versus weights at 20,000 training examples
+  Neural network: 79,510 weights (including biases)
+  Linear SVM (ours): 7,722 support vectors = 39% of the training images, 6,053,787 stored pixel values
+  Polynomial SVM: 6,868 support vectors = 34% of the training images, 5,384,512 stored pixel values
+  RBF SVM: 8,923 support vectors = 45% of the training images, 6,995,893 stored pixel values

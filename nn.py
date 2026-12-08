@@ -536,6 +536,44 @@ def plot_label(experiment_name: str, config: ExperimentConfig) -> str:
         return "50% of training data"
     return f"{100 * config.train_fraction:g}% of training data"
 
+# The 3 functions that follow (fit, predict, and describe) are for run_experiments to call and are also in svm.py to ensure both methods are trained and scored the same way. 
+def fit(
+    x: np.ndarray,
+    y: np.ndarray,
+    settings: dict,
+    x_val: np.ndarray,
+    y_val: np.ndarray,
+    seed: int,
+    epochs: int,
+    ) -> TwoLayerNeuralNetwork:
+    # trains the netwrok and keeps the weights from the epoch with the best validation accuracy
+    hidden_units = int(settings["hidden"])
+    momentum = float(settings["momentum"])
+    rng = np.random.default_rng([seed, hidden_units, int(round(momentum * 1000)), len(y)])
+    model = TwoLayerNeuralNetwork(hidden_units=hidden_units, learning_rate = 0.1, momentum = momentum,  seed= int(rng.integers(2**31)))
+    best_accuracy = -1.0
+    for curr_epoch in range(1, epochs + 1):
+        model.train_epoch(x,y,rng,progress_every=0)
+        accuracy = model.accuracy(x_val, y_val)
+        
+        # only replaces if a better epoch occurs
+        if accuracy > best_accuracy:
+            best_accuracy = accuracy
+            model.best_epoch = curr_epoch
+            best_weights = (model.weights_input_hidden.copy(), model.weights_hidden_output.copy())
+    model.weights_input_hidden, model.weights_hidden_output = best_weights
+    return model
+
+def predict(model: TwoLayerNeuralNetwork, x: np.ndarray) -> np.ndarray:
+    return model.predict(x)
+
+def describe(model: TwoLayerNeuralNetwork) -> dict[str, object]:
+    #gives the size of the model and number of weights including bias weights
+    hidden_units = model.hidden_units
+    return {"n_weights": hidden_units * (NUM_INPUTS + 1) + NUM_CLASSES * (hidden_units + 1), "best_epoch": model.best_epoch}
+    
+            
+        
 
 def parse_arguments(argv: Iterable[str] | None = None) -> argparse.Namespace:
     #parse commandline arguments using argparse
