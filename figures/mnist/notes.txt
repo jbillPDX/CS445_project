@@ -1,0 +1,30 @@
+Mean +/- std over seeds [1, 2, 3]
+
+Test accuracy (%), training time and model size
+method                size        test acc    fit s   weights     SVs  settings (seed 1)
+Neural network       5,000    95.04 +/- 0.05     29.2     79510       -  {"hidden": 100, "momentum": 0.25}
+Neural network      10,000    96.21 +/- 0.09     58.4     79510       -  {"hidden": 100, "momentum": 0.25}
+Neural network      20,000    96.99 +/- 0.22    117.6     79510       -  {"hidden": 100, "momentum": 0.25}
+Linear SVM (ours)    5,000    92.70 +/- 0.13     22.8         -    1943  {"C": 0.03, "kernel": "linear"}
+Linear SVM (ours)   10,000    93.26 +/- 0.06    104.0         -    2814  {"C": 0.1, "kernel": "linear"}
+Linear SVM (ours)   20,000    93.91 +/- 0.13    466.5         -    5280  {"C": 0.03, "kernel": "linear"}
+Polynomial SVM       5,000    95.21 +/- 0.08      5.8         -    1762  {"C": 10, "degree": 2, "kernel": "poly"}
+Polynomial SVM      10,000    96.33 +/- 0.11     30.0         -    2761  {"C": 10, "degree": 2, "kernel": "poly"}
+Polynomial SVM      20,000    97.22 +/- 0.07    119.5         -    4264  {"C": 10, "degree": 2, "kernel": "poly"}
+RBF SVM              5,000    96.19 +/- 0.04      8.3         -    2959  {"C": 10, "gamma_mult": 2.0, "kernel": "rbf"}
+RBF SVM             10,000    97.05 +/- 0.16     44.1         -    4783  {"C": 10, "gamma_mult": 2.0, "kernel": "rbf"}
+RBF SVM             20,000    97.81 +/- 0.08    164.1         -    7556  {"C": 10, "gamma_mult": 2.0, "kernel": "rbf"}
+
+Classes: 0 = 0, 1 = 1, 2 = 2, 3 = 3, 4 = 4, 5 = 5, 6 = 6, 7 = 7, 8 = 8, 9 = 9
+
+Most confused pairs at 20,000 training examples (images per seed)
+  Neural network: 9 -> 4: 14.3; 7 -> 2: 13.3; 4 -> 9: 13.3; 3 -> 5: 12.0; 5 -> 3: 10.3
+  Linear SVM (ours): 5 -> 3: 38.3; 9 -> 4: 33.7; 8 -> 5: 32.7; 4 -> 9: 25.7; 7 -> 2: 21.0
+  Polynomial SVM: 9 -> 4: 15.3; 5 -> 3: 12.7; 4 -> 9: 11.0; 7 -> 9: 10.0; 7 -> 1: 9.0
+  RBF SVM: 9 -> 4: 10.3; 7 -> 2: 10.0; 4 -> 9: 9.7; 7 -> 9: 9.3; 2 -> 7: 7.7
+
+Support vectors versus weights at 20,000 training examples
+  Neural network: 79,510 weights (including biases)
+  Linear SVM (ours): 5,280 support vectors = 26% of the training images, 4,139,259 stored pixel values
+  Polynomial SVM: 4,264 support vectors = 21% of the training images, 3,342,976 stored pixel values
+  RBF SVM: 7,556 support vectors = 38% of the training images, 5,924,165 stored pixel values
